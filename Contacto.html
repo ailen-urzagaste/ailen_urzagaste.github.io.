@@ -3,55 +3,53 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Contacto </title>
+    <title>Contacto</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&display=swap" rel="stylesheet">
 </head>
-<body id=inicio>
-    <header class="topbarra"> 
+<body id="inicio">
+    <header class="topbarra">
         <div class="header-titulo">
             <h1>Contacto</h1>
-            <img src="logouni.jpeg" alt="logo">
+            <img src="logouni.jpeg" alt="Logo de la universidad">
         </div>
 
         <nav class="navbar">
-            <ul> 
+            <ul>
                 <li><a href="index.html">Inicio</a></li>
                 <li><a href="acercade.html">Acerca de mí</a></li>
                 <li><a href="Contacto.html">Contacto</a></li>
-                <li><a href= "juego.html"> Mini Juego </a> </li>
+                <li><a href="juego.html">Mini juego</a></li>
             </ul>
         </nav>
     </header>
-    <!-- Campo para el nombre-->
-    <form id="Formulario">
 
-        <label for="nombre"> Nombre (requerido)</label>
-        <input type="text" id="nombre" name="nombre" maxlength="20" required><br> <br>
-        <!--Campo para el apellido-->
-        <label for="apellido"> Apellido</label>
-        <input type="text" id="apellido" name="apellido" maxlength="20"><br><br>
-        <!--Campo para email-->
-        <label for="email"> Email (requerido)</label>
-        <input type="email" id="email" name="email" required><br><br>
-        <!--Campo para telefono-->
-        <label for="telefono"> Telefono </label>
-        <input type="tel" id="telefono" name="telefono"
-        placeholder="Ingrese su telefono"
-        onfocus="this.placeholder=''" 
-        onblur="this.placeholder='Ingrese su telefono'"><br><br>  <!--onfocus y onblur hacen que la ayuda del telefono desaparezca al hacer clic-->
-        <!--Campo para la edad-->
-        <label for="edad">Edad</label>
-        <input type="number" id="edad" name="edad" min="16" max="120" required><br><br>
-        <!--Campo para la Direccion-->
-        <label for="direccion"> Direccion </label>
-        <textarea id="direccion" name="direccion"></textarea><br><br>
-        <!--Provincia con listas-->
-        <label for="provincia"> Provincia </label>
-        <input list="Provincias" name="provincia" id="provincia" required>
-            <datalist id="Provincias">
+    <main>
+        <form id="Formulario">
+            <label for="nombre">Nombre (requerido)</label>
+            <input type="text" id="nombre" name="nombre" maxlength="20" required><br><br>
+
+            <label for="apellido">Apellido</label>
+            <input type="text" id="apellido" name="apellido" maxlength="20"><br><br>
+
+            <label for="email">Email (requerido)</label>
+            <input type="email" id="email" name="email" required><br><br>
+
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="Ingrese su teléfono"><br><br>
+
+            <label for="edad">Edad</label>
+            <input type="number" id="edad" name="edad" min="16" max="120" aria-describedby="edadError" required>
+            <small id="edadError" class="error-msg" hidden>La edad debe ser un número entero entre 16 y 120.</small><br><br>
+
+            <label for="direccion">Dirección</label>
+            <textarea id="direccion" name="direccion"></textarea><br><br>
+
+            <label for="provincia">Provincia</label>
+            <input type="text" id="provincia" name="provincia" list="provinciasArgentinas" placeholder="Escribí o elegí una provincia">
+            <datalist id="provinciasArgentinas">
                 <option value="Buenos Aires">
                 <option value="Catamarca">
                 <option value="Chaco">
@@ -75,81 +73,72 @@
                 <option value="Santiago del Estero">
                 <option value="Tierra del Fuego">
                 <option value="Tucumán">
-            </datalist>
-        <!--Codigo Postal-->
-        <label for="codigoPostal"> Codigo Postal </label>
-        <input type="text" id="codigoPostal" name="codigoPostal" minlength="4" maxlength="8"
-        pattern="[A-Z][0-9]{4}[A-Z]{3}"
-        placeholder="Ej:A8534ABC"><br><br>
-        
-        <fieldset> <!--Metodo de contacto-->
-            <legend> Metodo de Contacto: </legend>
-            <!--Por email-->
-            <input type="radio" id="metodo_email" name="metodo"
-            value="email" checked>
-            <label for="metodo_email"> Email </label><br>
-            <!--Por telefono-->
-            <input type="radio" id="metodo_telefono" name="metodo"
-            value="telefono">
-            <label for="metodo_telefono"> Telefono </label><br>
-            <!--Por codigo postal-->
-            <input type="radio" id="metodo_correoPostal" name="metodo"
-            value="correoPostal">
-            <label for="metodo_correoPostal"> Correo Postal </label><br>
+            </datalist><br><br>
 
-        </fieldset>
-        <fieldset>
-            <!--Tipo de suscripcion-->
-            <legend> Tipo de suscripción: </legend>
-            <input type="checkbox" id="Noticias" name="suscripcion"
-            value="Noticias">
-            <label for="Noticias"> Noticias </label><br>
+            <label for="codigoPostal">Código postal</label>
+            <input
+                type="text"
+                id="codigoPostal"
+                name="codigoPostal"
+                maxlength="8"
+                pattern="[A-Z][0-9]{4}[A-Z]{3}"
+                title="Usá el formato A1234ABC"
+                placeholder="Ej.: A1234ABC"
+            ><br><br>
 
-            <input type="checkbox" id="Promociones" name="suscripcion"
-            value="Promociones">
-            <label for="Promociones"> Promociones </label><br>
+            <fieldset>
+                <legend>Método preferido de contacto</legend>
+                <input type="radio" id="metodo_email" name="metodo" value="correo electrónico" checked>
+                <label for="metodo_email">Correo electrónico</label><br>
+                <input type="radio" id="metodo_correoPostal" name="metodo" value="correo postal">
+                <label for="metodo_correoPostal">Correo postal</label><br>
+                <input type="radio" id="metodo_telefono" name="metodo" value="teléfono">
+                <label for="metodo_telefono">Teléfono</label>
+            </fieldset>
 
-            <input type="checkbox" id="Alertas" name="suscripcion"
-            value="Alertas" checked>
-            <label for="Alertas"> Alertas </label><br>
+            <fieldset>
+                <legend>Tipo de suscripción</legend>
+                <input type="checkbox" id="noticias" name="suscripcion" value="Noticias">
+                <label for="noticias">Noticias</label><br>
+                <input type="checkbox" id="promociones" name="suscripcion" value="Promociones">
+                <label for="promociones">Promociones</label><br>
+                <input type="checkbox" id="alertas" name="suscripcion" value="Alertas" checked>
+                <label for="alertas">Alertas</label><br>
+                <input type="checkbox" id="eventos" name="suscripcion" value="Eventos">
+                <label for="eventos">Eventos</label>
+            </fieldset><br>
 
-            <input type="checkbox" id="Eventos" name="suscripcion"
-            value="Eventos">
-            <label for="Eventos"> Eventos</label>
-        </fieldset> <br>
-        <!--Boton de carga-->
-        <button type="button" id="btnCargar"> Cargar</button>
-    </form>
-    <br>
+            <button type="button" id="btnCargar">Cargar</button>
+        </form>
 
-<table>
-    <thead>
-        <tr>
-            <th>Campo</th>
-            <th>Valor</th>
-        </tr>
-    </thead>
-    <tbody>
-    <tr><td>Nombre</td><td id="tdNombre"></td></tr>
-    <tr><td>Apellido</td><td id="tdApellido"></td></tr>
-    <tr><td>Email</td><td id="tdEmail"></td></tr>
-    <tr><td>Teléfono</td><td id="tdTelefono"></td></tr>
-    <tr><td>Edad</td><td id="tdEdad"></td></tr>
-    <tr><td>Dirección</td><td id="tdDireccion"></td></tr>
-    <tr><td>Provincia</td><td id="tdProvincia"></td></tr>
-    <tr><td>Código Postal</td><td id="tdCodigoPostal"></td></tr>
-    <tr><td>Método de contacto</td><td id="tdMetodo"></td></tr>
-    <tr><td>Suscripción</td><td id="tdSuscripcion"></td></tr>
-    </tbody>
-</table>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Campo</th>
+                    <th scope="col">Valor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Nombre</td><td id="tdNombre"></td></tr>
+                <tr><td>Apellido</td><td id="tdApellido"></td></tr>
+                <tr><td>Email</td><td id="tdEmail"></td></tr>
+                <tr><td>Teléfono</td><td id="tdTelefono"></td></tr>
+                <tr><td>Edad</td><td id="tdEdad"></td></tr>
+                <tr><td>Dirección</td><td id="tdDireccion"></td></tr>
+                <tr><td>Provincia</td><td id="tdProvincia"></td></tr>
+                <tr><td>Código postal</td><td id="tdCodigoPostal"></td></tr>
+                <tr><td>Método preferido de contacto</td><td id="tdMetodo"></td></tr>
+                <tr><td>Tipo de suscripción</td><td id="tdSuscripcion"></td></tr>
+            </tbody>
+        </table>
+    </main>
 
-<footer> 
+    <footer>
         <p>© 2025 Ailén Urzagaste Aguirre</p>
-        <p>Universidad Nacional del Comahue - Viedma, Río Negro</p> 
+        <p>Universidad Nacional del Comahue - Viedma, Río Negro</p>
     </footer>
-<!-- Enlace al archivo JavaScript -->
-<script src="script.js" defer ></script>
-<a href="#inicio" class="btn-subir" title="Volver arriba">↑</a>
 
+    <script src="script.js" defer></script>
+    <a href="#inicio" class="btn-subir" title="Volver arriba">↑</a>
 </body>
 </html>

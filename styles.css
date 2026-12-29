@@ -1,32 +1,67 @@
-/* lab3 */
+/* Estilos generales */
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family:'Times New Roman', serif;
-    margin: 30px;
-    padding-top:10px; 
-    background-color:white;
+    font-family: 'Times New Roman', serif;
+    margin: 0;
+    padding: 0 20px;
+    background-color: #f8f8fc;
+    color: #222;
 }
 
-
-a {color:#000000;
-font-family:Georgia, 'Times New Roman', Times, serif;
+a {
+    color: #000000;
+    font-family: Georgia, 'Times New Roman', Times, serif;
 }
-
 
 a:hover {
-    text-decoration: underline; 
+    text-decoration: underline;
 }
 
 label {
     display: block;
-    margin-top: 10px;
+    margin: 10px 0 4px;
 }
 
-input, textarea {
+input,
+textarea,
+select {
     width: 100%;
     padding: 6px;
-    margin-top: 4px;
+    background-color: #fff;
+    color: #222;
     border: 1px solid #ccc;
     border-radius: 4px;
+    font: inherit;
+}
+
+input.error {
+    border-color: #b00020;
+    outline-color: #b00020;
+}
+
+.error-msg {
+    display: block;
+    margin-top: 4px;
+    color: #b00020;
+    font-size: 0.9rem;
+}
+
+.error-msg[hidden] {
+    display: none;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+    margin: 0 6px 0 0;
+}
+
+fieldset label {
+    display: inline;
+    margin: 0;
 }
 
 fieldset {
@@ -36,62 +71,71 @@ fieldset {
     border-radius: 6px;
 }
 
-
 button {
-    background:rgb(146, 151, 243);
+    background: rgb(146, 151, 243);
     color: white;
     border: none;
     padding: 10px 20px;
-    margin:8px;
+    margin: 8px;
     border-radius: 5px;
     cursor: pointer;
 }
 
 table {
-margin-top: 25px;
-width: 100%;
-border-collapse: collapse;
+    margin: 28px auto;
+    max-width: 900px;
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
 }
 
-th, td {
-border: 1px solid #aaaaaa;
-padding: 8px;
-text-align: left;
+th,
+td {
+    border: 1px solid #aaaaaa;
+    padding: 8px;
+    text-align: left;
 }
 
 th {
-background-color: #e5e5e5;
+    background-color: #e5e5e5;
 }
 
-/* labs */
-h1 {color:rgb(4, 47, 139); 
+tbody tr:nth-child(even) {
+    background-color: #f3f3f8;
+}
+
+td:first-child {
+    width: 35%;
+    font-weight: 600;
+}
+
+h1 {
+    color: rgb(4, 47, 139);
     text-align: center;
     text-shadow: 1px 1px 10px;
-    font-family:'Times New Roman', Times, serif;
-    opacity:0;
+    font-family: 'Times New Roman', Times, serif;
+    opacity: 0;
     animation: aparecer 2.5s ease forwards;
 }
 
-a{color:#000000;
-font-family:Georgia, 'Times New Roman', Times, serif, front;
+h2 {
+    color: rgb(43, 57, 207);
+    font-family: 'Times New Roman', Times, serif;
+    margin: 15px;
 }
-h2 {color:rgb(43, 57, 207);
-font-family: 'Times New Roman', Times, serif;
-margin: 15px;
-}
-p{
+
+p {
     font-family: "EB Garamond", serif;
     font-optical-sizing: auto;
     font-style: normal;
-    margin:0px;
     animation: aparecer 2.5s ease forwards;
     margin: 0;
 }
 
-#parrafo{
-    height: 300px;   /* altura maxima */
-
+#parrafo {
+    height: 300px; /* altura máxima */
 }
+
 .titulo {
     font-size: 2.5em;
     color: #003399;
@@ -100,82 +144,89 @@ p{
     animation: aparecer 2.5s ease;
 }
 
-@keyframes aparecer{
-    to{
-        opacity:1;
+@keyframes aparecer {
+    to {
+        opacity: 1;
     }
 }
-.header-titulo{
-    display:flex;
+
+.header-titulo {
+    display: flex;
     justify-content: center;
-    align-items:center;
+    align-items: center;
     gap: 50px;
 }
 
-.header-titulo img{
+.header-titulo img {
     width: 120px;
-    height:auto;
-    animation: girar 2s ease;
-}
-.header-titulo img:hover{
+    height: auto;
+    animation: girar 2s ease-in-out forwards;
     transform-style: preserve-3d;
-    transition: transform .7s ease;
+    backface-visibility: hidden;
 }
+
+.header-titulo img:hover {
+    transform-style: preserve-3d;
+    transition: transform 0.7s ease;
+}
+
 @keyframes girar {
-    from{
-        transform: rotateY(0deg)(0deg);
+    from {
+        transform: rotateY(0deg);
     }
-    to{
+
+    to {
         transform: rotateY(360deg);
     }
 }
 
-
-.titulo-con-logo{
+.titulo-con-logo {
     width: 1200px;
     height: auto;
     perspective: 800px;
 }
-img{
+
+img {
     background-position: center;
     height: 300px;
     width: auto;
 }
 
-nav{
-    background:rgb(146, 151, 243); 
+nav {
+    background: rgb(146, 151, 243);
     border-radius: 80px;
-    box-shadow: 0 25px 20px -20px rgba (0,0,0,0.4) ;
+    box-shadow: 0 25px 20px -20px rgba(0, 0, 0, 0.4);
     margin: 10px;
-    position:relative;
+    position: relative;
     width: 100%;
     z-index: 999;
     top: 0;
     left: 0;
     right: 0;
 }
-nav ul li{
+
+nav ul li {
     list-style: none;
     display: inline-grid;
-    padding: 13px,;
+    padding: 13px;
     margin: 7px;
-    font-size: 15px,35 px;
+    font-size: 15px;
     font-weight: 400;
     cursor: pointer;
     position: relative;
     z-index: 800;
     transition: color 0.3s;
-    
 }
 
-#sticky-line{
+#sticky-line {
     position: sticky;
-    top:0;
+    top: 0;
     background: white;
     z-index: 999;
 }
-header{    /*fijo*/
-    position:fixed;
+
+header { /* fijo */
+    position: fixed;
     background: white;
     width: 100%;
     z-index: 999;
@@ -183,13 +234,13 @@ header{    /*fijo*/
     left: 0;
     right: 0;
     text-align: center;
-    margin-top: 0px;
+    padding: 8px 20px 0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
 }
 
-/*prueba*/
-
 main {
-    margin-top: 130px; /* ajustá este valor según la altura del header */
+    margin: 205px auto 0;
+    max-width: 1100px;
     padding: 20px;
 }
 
@@ -198,7 +249,7 @@ main {
     position: fixed;
     bottom: 20px;
     right: 20px;
-    background-color: #978fc8; 
+    background-color: #978fc8;
     color: white;
     text-decoration: none;
     font-size: 24px;
@@ -218,17 +269,16 @@ main {
     transform: scale(1.1);
 }
 
-/* Desplazamiento suave al hacer clic en el enlace */
 html {
     scroll-behavior: smooth;
 }
 
 .texto-acercade {
-    max-height: 300px;        /* alto máximo */
-    overflow-y: auto;         /* aparece barra de desplazamiento si es necesario */
-    padding: 0px;
+    max-height: 300px; /* alto máximo */
+    overflow-y: auto; /* aparece una barra si es necesario */
+    padding: 0;
     border-radius: 5px;
-    background-color:white;
+    background-color: white;
     position: relative;
     z-index: 10;
 }
@@ -236,21 +286,24 @@ html {
 /* Primera línea fija */
 .resumen {
     position: sticky;
-    top: 0;                   /* se fija arriba del contenedor */
-    background-color:white; /* mismo fondo para que no se superponga feo */
+    top: 0; /* se fija arriba del contenedor */
+    background-color: white;
     padding: 5px 0;
-    font-family:  "EB Garamond", serif;
+    font-family: "EB Garamond", serif;
     border-bottom: 1px solid #fff;
-    z-index: 999; /*encima de todo */
+    z-index: 999;
 }
-#btnLeerMas{background-color:rgb(146, 151, 243);}
+
+#btnLeerMas {
+    background-color: rgb(146, 151, 243);
+}
+
 #cvCompleto {
-    display: none;          /* oculto por defecto */
+    display: none; /* oculto por defecto */
     margin-top: 10px;
     font-family: "EB Garamond", serif;
     line-height: 1.6;
 }
-
 
 .container {
     margin: 120px auto;
@@ -262,23 +315,63 @@ html {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
-.barra{
+.barra {
     display: flex;
-    background:rgb(146, 151, 243);
-    box-shadow: 0 25px 20px -20px rgb (0,0,0,0,4) ;
-    justify-content: space-between; 
+    background: rgb(146, 151, 243);
+    box-shadow: 0 25px 20px -20px rgba(0, 0, 0, 0.4);
+    justify-content: space-between;
     border-radius: 90px;
     margin: 10px;
-    position:relative;
+    position: relative;
     width: 100%;
     z-index: 999;
     top: 90px;
-    left: 0px;
-    right: 0px;
+    left: 0;
+    right: 0;
 }
+
 form {
-    margin-top: 170px;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
 }
-.container{
-    margin-top: 0px;
+
+.container {
+    margin-top: 0;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 0 12px;
+    }
+
+    .header-titulo {
+        gap: 16px;
+    }
+
+    .header-titulo img {
+        width: 76px;
+    }
+
+    nav ul {
+        padding: 0;
+    }
+
+    nav ul li {
+        padding: 8px 5px;
+        margin: 4px;
+        font-size: 14px;
+    }
+
+    main {
+        margin-top: 175px;
+        padding: 12px 4px;
+    }
+
+    form {
+        padding: 16px;
+    }
 }

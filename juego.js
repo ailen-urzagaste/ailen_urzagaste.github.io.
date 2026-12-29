@@ -1,15 +1,18 @@
+// Compara las elecciones y actualiza los resultados visibles del juego.
 function jugar(eleccionUsuario) {
     const opciones = ["piedra", "papel", "tijera"];
-    const eleccionPc = opciones[Math.floor(Math.random() * opciones.length)];
+
+    // Math.random elige un índice válido de la lista para simular la jugada de la PC.
+    const indiceAleatorio = Math.floor(Math.random() * opciones.length);
+    const eleccionPc = opciones[indiceAleatorio];
 
     document.getElementById("eleccion-usuario").textContent =
-        "Tu: " + eleccionUsuario.toUpperCase();
-
+        "Tú: " + eleccionUsuario.toUpperCase();
     document.getElementById("eleccion-pc").textContent =
         "Computadora: " + eleccionPc.toUpperCase();
 
-    let resultado = "";
-
+    // Primero se detecta el empate; luego se evalúan las tres combinaciones ganadoras.
+    let resultado;
     if (eleccionUsuario === eleccionPc) {
         resultado = "¡Empate!";
     } else if (
@@ -19,8 +22,13 @@ function jugar(eleccionUsuario) {
     ) {
         resultado = "¡Ganaste!";
     } else {
-        resultado = "Perdiste ";
+        resultado = "Perdiste.";
     }
 
     document.getElementById("resultado").textContent = resultado;
 }
+
+// Asocia cada botón con la función de juego mediante JavaScript no intrusivo.
+document.querySelectorAll("[data-eleccion]").forEach((boton) => {
+    boton.addEventListener("click", () => jugar(boton.dataset.eleccion));
+});

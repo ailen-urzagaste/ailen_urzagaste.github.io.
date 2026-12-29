@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
-
-    const map = {
+    const form = document.getElementById("Formulario");
+    const campos = {
         nombre: "tdNombre",
         apellido: "tdApellido",
         email: "tdEmail",
@@ -11,112 +11,102 @@ document.addEventListener("DOMContentLoaded", () => {
         codigoPostal: "tdCodigoPostal",
     };
 
+    // Verifica datos que necesitan reglas adicionales a las restricciones HTML.
     const validators = {
-        email: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value),
-        codigoPostal: (value) => /^[A-Z][0-9]{4}[A-Z]{3}$/.test(value),
-        telefono: (value) => value.length >= 6 || value === "",
         edad: (value) => {
+            if (value === "") return false;
             const edad = Number(value);
-            return edad >= 16 && edad <= 120 || value === "";
+            return Number.isInteger(edad) && edad >= 16 && edad <= 120;
         },
-        nombre: (value) => value.length >= 2,
-        apellido: (value) => value.length >= 2,
-        direccion: (value) => value.length >= 3 || value === "",
-        provincia: (value) => value !== "",
     };
 
-    // Manejo de inputs
-    Object.keys(map).forEach((id) => {
-        const input = document.getElementById(id);
-        if (!input) return;
+    // Mantiene la tabla sincronizada con cada campo mientras se escribe.
+    function actualizarCampo(id, mostrarError = false) {
+        const campo = document.getElementById(id);
+        const celda = document.getElementById(campos[id]);
+        if (!campo || !celda) return;
 
-        input.addEventListener("input", () => validarYActualizar(id));
-        input.addEventListener("blur", () => validarYActualizar(id));
+        const valor = campo.value.trim();
+        const edadValida = id !== "edad" || validators.edad(valor);
+
+        if (id === "edad") {
+            const mensajeEdad = "La edad debe ser un número entero entre 16 y 120.";
+            const errorEdad = document.getElementById("edadError");
+
+            campo.setCustomValidity(edadValida ? "" : mensajeEdad);
+            campo.setAttribute("aria-invalid", String(!edadValida && mostrarError));
+            campo.classList.toggle("error", !edadValida && mostrarError);
+            if (errorEdad) errorEdad.hidden = edadValida || !mostrarError;
+        }
+
+        // No muestra una edad inválida como aceptada en la tabla.
+        celda.textContent = edadValida ? valor : "—";
+    }
+
+    Object.keys(campos).forEach((id) => {
+        const campo = document.getElementById(id);
+        if (!campo) return;
+        campo.addEventListener("input", () => actualizarCampo(id, true));
+        campo.addEventListener("change", () => actualizarCampo(id, true));
+        campo.addEventListener("blur", () => actualizarCampo(id, true));
+        actualizarCampo(id);
     });
 
-    // Función que valida y actualiza tabla
-    function validarYActualizar(id) {
-        const input = document.getElementById(id);
-        const value = input.value.trim();
-        const td = document.getElementById(map[id]);
-
-        if (validators[id] && !validators[id](value)) {
-            mostrarError(input, obtenerMensajeError(id));
-            td.textContent = "—";
-        } else {
-            limpiarError(input);
-            td.textContent = value || "—";
-        }
+    // Muestra en la tabla el método seleccionado, incluido el predeterminado.
+    const celdaMetodo = document.getElementById("tdMetodo");
+    const metodos = document.querySelectorAll("input[name='metodo']");
+    function actualizarMetodo() {
+        const seleccionado = document.querySelector("input[name='metodo']:checked");
+        if (celdaMetodo) celdaMetodo.textContent = seleccionado ? seleccionado.value : "";
     }
+    metodos.forEach((metodo) => metodo.addEventListener("change", actualizarMetodo));
+    actualizarMetodo();
 
-    // Mensajes personalizados
-    function obtenerMensajeError(id) {
-        const msgs = {
-            email: "El correo debe tener un formato válido (ej: ejemplo@gmail.com).",
-            codigoPostal: "Ej A1234ABC.",
-            telefono: "El teléfono debe tener al menos 6 dígitos.",
-            edad: "La edad debe ser un número mayor a 16 y menor a 120.",
-            nombre: "El nombre debe tener al menos 2 caracteres.",
-            apellido: "El apellido debe tener al menos 2 caracteres.",
-            direccion: "La dirección debe tener al menos 3 caracteres.",
-            provincia: "Selecciona una provincia.",
-        };
-        return msgs[id] || "Dato inválido";
+    // Muestra todas las casillas marcadas, incluido Alertas al cargar.
+    const celdaSuscripcion = document.getElementById("tdSuscripcion");
+    const suscripciones = document.querySelectorAll("input[name='suscripcion']");
+    function actualizarSuscripciones() {
+        const seleccionadas = Array.from(
+            document.querySelectorAll("input[name='suscripcion']:checked")
+        ).map((suscripcion) => suscripcion.value);
+        if (celdaSuscripcion) celdaSuscripcion.textContent = seleccionadas.join(", ");
     }
+    suscripciones.forEach((suscripcion) => {
+        suscripcion.addEventListener("change", actualizarSuscripciones);
+    });
+    actualizarSuscripciones();
 
-    // Mostrar errores
-    function mostrarError(input, mensaje) {
-        input.classList.add("error");
-
-        let error = input.nextElementSibling;
-        if (!error || !error.classList.contains("error-msg")) {
-            error = document.createElement("div");
-            error.classList.add("error-msg");
-            input.insertAdjacentElement("afterend", error);
-        }
-        error.textContent = mensaje;
-    }
-
-    // Limpiar errores
-    function limpiarError(input) {
-        input.classList.remove("error");
-
-        const error = input.nextElementSibling;
-        if (error && error.classList.contains("error-msg")) {
-            error.remove();
-        }
-    }
-
-    // Método de contacto (radios)
-    document.querySelectorAll("input[name='metodo']").forEach((radio) => {
-        radio.addEventListener("change", () => {
-            const seleccionado = document.querySelector("input[name='metodo']:checked");
-            document.getElementById("tdMetodo").textContent =
-                seleccionado ? seleccionado.value : "—";
+    // Confirma y valida el formulario al presionar Cargar; los cambios ya son en vivo.
+    const btnCargar = document.getElementById("btnCargar");
+    if (btnCargar && form) {
+        btnCargar.addEventListener("click", () => {
+            Object.keys(campos).forEach((id) => actualizarCampo(id, true));
+            actualizarMetodo();
+            actualizarSuscripciones();
+            if (!form.checkValidity()) form.reportValidity();
         });
-    });
+    }
 
-    // Suscripciones (checkboxes)
-    document.querySelectorAll("input[name='suscripcion']").forEach((check) => {
-        check.addEventListener("change", () => {
-            const seleccionados = Array.from(
-                document.querySelectorAll("input[name='suscripcion']:checked")
-            ).map((el) => el.value);
-
-            document.getElementById("tdSuscripcion").textContent =
-                seleccionados.length > 0 ? seleccionados.join(", ") : "—";
+    // Oculta la ayuda del teléfono mientras se escribe y la restaura al salir.
+    const telefono = document.getElementById("telefono");
+    if (telefono) {
+        const ayudaTelefono = telefono.placeholder;
+        telefono.addEventListener("focus", () => {
+            telefono.placeholder = "";
         });
-    });
+        telefono.addEventListener("blur", () => {
+            telefono.placeholder = ayudaTelefono;
+        });
+    }
 
-    // Botón Leer Más
-    const btn = document.getElementById("btnLeerMas");
-    const cv = document.getElementById("cvCompleto");
-
-    if (btn && cv) {
-        btn.addEventListener("click", () => {
-            const visible = cv.style.display === "block";
-            cv.style.display = visible ? "none" : "block";
-            btn.textContent = visible ? "Leer más" : "Leer menos";
+    // Alterna la visibilidad del CV ampliado en la página Acerca de mí.
+    const btnLeerMas = document.getElementById("btnLeerMas");
+    const cvCompleto = document.getElementById("cvCompleto");
+    if (btnLeerMas && cvCompleto) {
+        btnLeerMas.addEventListener("click", () => {
+            const visible = cvCompleto.style.display === "block";
+            cvCompleto.style.display = visible ? "none" : "block";
+            btnLeerMas.textContent = visible ? "Leer más" : "Leer menos";
         });
     }
 });
